@@ -1,0 +1,29 @@
+start_date: "2023-01-01"
+n_realizations: 10
+output_dir: "./des_occupancy_schedules"
+
+spaces:
+  SP_04: {ashrae_key: OfficeMedium, max_capacity: 2, noise_std: 0.15}
+  SP_05: {ashrae_key: HotelSmall_Breakroom, max_capacity: 29, noise_std: 0.25}
+  SP_06: {ashrae_key: Dormitory_24x7, max_capacity: 20, noise_std: 0.10}
+  SP_07: {ashrae_key: Dormitory_Temp, max_capacity: 48, noise_std: 0.10}
+  SP_08: {ashrae_key: SchoolSecondary_Dining, max_capacity: 84, noise_std: 0.30}
+  SP_09: {ashrae_key: OfficeMedium, max_capacity: 13, noise_std: 0.15}
+  SP_10: {ashrae_key: SchoolSecondary_School, max_capacity: 45, noise_std: 0.20}
+  SP_11: {ashrae_key: HotelSmall_Breakroom, max_capacity: 12, noise_std: 0.25}
+
+profiles:
+  OfficeMedium:
+    weekday: [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.10, 0.20, 0.95, 0.95, 0.98, 0.95, 0.51, 0.95, 0.98, 0.95, 0.95, 0.30, 0.10, 0.10, 0.10, 0.10, 0.05, 0.05]
+    weekend: [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.10, 0.30, 0.30, 0.31, 0.30, 0.10, 0.10, 0.10, 0.10, 0.10, 0.05, 0.05, 0.05, 0.05, 0.05, 0.00, 0.00]
+  HotelSmall_Breakroom:
+    weekday: [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.10, 0.10, 0.20, 0.20, 0.20, 0.20, 0.70, 0.20, 0.20, 0.20, 0.20, 0.20, 0.10, 0.10, 0.05, 0.05, 0.05, 0.05]
+    weekend: [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+  Dormitory_24x7:
+    weekday: [1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+  Dormitory_Temp:
+    weekday: [1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+  SchoolSecondary_Dining:
+    weekday: [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.95, 0.95, 0.95, 0.95, 0.95, 0.35, 0.35, 0.35, 0.35, 0.35, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+  SchoolSecondary_School:
+    weekday: [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.00, 0.00]

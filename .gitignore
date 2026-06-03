@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# OS files
+.DS_Store
+
+# Generated outputs (regenerate from config)
+des_occupancy_schedules/
+utilization_summary.csv
+utilization_day_night_breakdown.csv
+
+# Optional: uncomment if you want to keep config.yaml private/local
+# config.yaml
