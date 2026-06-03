@@ -29,14 +29,20 @@ def generate_yearly_schedules(cfg):
         max_cap = space_cfg["max_capacity"]
         noise_std = space_cfg.get("noise_std", 0.2)
 
-        weekday_profile = np.array(cfg["profiles"][ashrae_key]["weekday"])
-        weekend_profile = np.array(cfg["profiles"].get(ashrae_key, {}).get("weekend", weekday_profile))
+        raw_weekday = cfg["profiles"][ashrae_key]["weekday"]
+        weekday_profile = np.array(raw_weekday, dtype=float) #force float 0 weekend values
+        
+        if "weekend" in cfg["profiles"][ashrae_key]:
+            raw_weekend = cfg["profiles"][ashrae_key]["weekend"]
+            weekend_profile = np.array(raw_weekend, dtype=float)
+        else:
+            weekend_profile = np.zeros(24, dtype=float)
 
         base_fractions = np.where(dow < 5, weekday_profile[hod], weekend_profile[hod])
 
         noise_matrix = np.random.normal(1.0, noise_std, size=(8760, cfg["n_realizations"]))
         raw_occ = base_fractions[:, None] * noise_matrix * max_cap
-        bounded_occ = np.minimum(raw_occ, max_cap)
+        bounded_occ = np.clip(raw_occ, 0, max_cap) #lower bound 0 to avoid negative occupancy, upper bound max_cap to avoid unrealistic values
         yearly_data = bounded_occ / max_cap
 
         filename = f"{space_id}_yearly.csv"
